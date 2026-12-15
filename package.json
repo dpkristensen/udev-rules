@@ -4,14 +4,19 @@
         "name": "Daniel Kristensen"
     },
     "contributors": [
-        {"name": "kszonek"}
+        {
+            "name": "kszonek"
+        },
+        {
+            "name": "daellhin"
+        }
     ],
     "publisher": "dpkristensen-garmin",
     "license": "SEE LICENSE IN LICENSE.md",
     "name": "udev-rules",
     "displayName": "udev-rules",
     "description": "Syntax highlighting for udev rules",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "engines": {
         "vscode": "^1.20.0"
     },
@@ -35,6 +40,9 @@
                     ".rules"
                 ],
                 "configuration": "./language-configuration.json"
+            },
+            {
+                "id": "markdown-udev"
             }
         ],
         "grammars": [
@@ -42,6 +50,17 @@
                 "language": "udev",
                 "scopeName": "source.udev",
                 "path": "./syntaxes/udev.tmLanguage.json"
+            },
+            {
+                "language": "markdown-udev",
+                "scopeName": "markdown.udev.codeblock",
+                "path": "./syntaxes/udev.markdown.tmLanguage.json",
+                "injectTo": [
+                    "text.html.markdown"
+                ],
+                "embeddedLanguages": {
+                    "meta.embedded.block.udev": "udev"
+                }
             }
         ]
     },
